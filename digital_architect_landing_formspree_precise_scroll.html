@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atom's Digital Consultancy — Digital Architect Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Core Palette */
+            --bg-primary: #060606;
+            --bg-secondary: #0f0f13;
+            --bg-tertiary: #1a1a22;
+            --surface: #1a1a22;
+            --surface-elevated: #24242e;
+            
+            /* Monochromatic */
+            --gray-50: #f5f5f5;
+            --gray-100: #e8e8f0;
+            --gray-300: #a8a8b8;
+            --gray-500: #7a7a8a;
+            --gray-700: #4a4a5a;
+            --gray-900: #1a1a22;
+            
+            /* Accent Colors (Cyber) */
+            --cyan: #00d9ff;
+            --cyan-dark: #0099bb;
+            --cyan-glow: rgba(0, 217, 255, 0.6);
+            --purple: #b794f6;
+            --purple-dark: #7a5ac2;
+            --purple-glow: rgba(183, 148, 246, 0.5);
+            
+            /* Functional */
+            --border: #2d2d3a;
+            --text-primary: #e8e8f0;
+            --text-secondary: #a8a8b8;
+            --text-muted: #7a7a8a;
+            
+            /* Transitions */
+            --trans-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --trans-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --trans-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ========== BACKGROUND EFFECTS ========== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(183, 148, 246, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-700);
+        }
+
+        /* ========== NAVIGATION ========== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(6, 6, 6, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--cyan);
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: color var(--trans-fast);
+        }
+
+        .nav-logo:hover {
+            color: var(--text-primary);
+            text-shadow: 0 0 20px var(--cyan-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: all var(--trans-fast);
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+            text-shadow: 0 0 12px var(--cyan-glow);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 2rem 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: fadeInUp 0.9s ease-out 0.2s both;
+        }
+
+        .hero-eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--cyan);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 7vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-lead {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 580px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all var(--trans-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity var(--trans-smooth);
+        }
+
+        .stat-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2), inset 0 0 20px rgba(0, 217, 255, 0.05);
+            transform: translateY(-4px);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--cyan);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* ========== CYBER-GLOW BUTTON ========== */
+        .btn-primary {
+            padding: 1.2rem 2.5rem;
+            background: transparent;
+            border: 2px solid var(--cyan);
+            color: var(--cyan);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all var(--trans-smooth);
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--cyan);
+            z-index: -1;
+            transition: left var(--trans-smooth);
+        }
+
+        .btn-primary:hover {
+            color: var(--bg-primary);
+            box-shadow: 0 0 30px var(--cyan-glow), inset 0 0 30px rgba(0, 217, 255, 0.3);
+            text-shadow: none;
+        }
+
+        .btn-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-secondary {
+            padding: 1.2rem 2.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all var(--trans-smooth);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+            color: var(--cyan);
+        }
+
+        /* ========== SERVICES SECTION ========== */
+        .services {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.9s ease-out 0.4s both;
+        }
+
+        .section-eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--purple);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 8px;
+            transition: all var(--trans-smooth);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.9s ease-out both;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.5s; }
+        .service-card:nth-child(2) { animation-delay: 0.6s; }
+        .service-card:nth-child(3) { animation-delay: 0.7s; }
+        .service-card:nth-child(4) { animation-delay: 0.8s; }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cyan), var(--purple), transparent);
+            opacity: 0;
+            transition: opacity var(--trans-smooth);
+        }
+
+        .service-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 40px rgba(0, 217, 255, 0.15), inset 0 0 30px rgba(0, 217, 255, 0.05);
+            transform: translateY(-6px);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .service-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding-left: 1.5rem;
+            margin-bottom: 0.6rem;
+            position: relative;
+        }
+
+        .service-features li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--cyan);
+        }
+
+        /* ========== SECURE INTAKE FORM SECTION ========== */
+        .secure-intake-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 120px 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.9s ease-out 0.5s both;
+        }
+
+        #secure-intake {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 3rem;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.9s ease-out 0.6s both;
+        }
+
+        #secure-intake::before {
+            content: '█▀▀ ▀█▀ ███ █ █ █▀▀ ███ █▀▀   ▀█▀ ██▄ ▀█▀ ▄▀▀ █  █';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 0.8rem 1.5rem;
+            background: rgba(0, 217, 255, 0.05);
+            border-bottom: 1px solid var(--border);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--cyan);
+            opacity: 0.7;
+            letter-spacing: 0.1em;
+        }
+
+        .form-inner {
+            padding-top: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--cyan);
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            border-radius: 4px;
+            transition: all var(--trans-fast);
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2), inset 0 0 15px rgba(0, 217, 255, 0.05);
+            background: var(--bg-secondary);
+        }
+
+        .form-select {
+            appearance: none;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300d9ff' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.8rem center;
+            background-size: 1.2rem;
+            padding-right: 2.5rem;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-submit {
+            padding: 1.2rem 3rem;
+            background: transparent;
+            border: 2px solid var(--cyan);
+            color: var(--cyan);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all var(--trans-smooth);
+            position: relative;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .form-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--cyan);
+            z-index: -1;
+            transition: left var(--trans-smooth);
+        }
+
+        .form-submit:hover {
+            color: var(--bg-primary);
+            box-shadow: 0 0 30px var(--cyan-glow), inset 0 0 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .form-submit:hover::before {
+            left: 0;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            margin-top: 60px;
+        }
+
+        .footer-mono {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--cyan);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        footer h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(0, 217, 255, 0.8);
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.7rem;
+            }
+
+            .hero {
+                padding: 100px 1.5rem 40px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .services {
+                padding: 80px 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .secure-intake-section {
+                padding: 80px 1.5rem;
+            }
+
+            #secure-intake {
+                padding: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+
+<style>
+    /* Formspree Feedback Styling */
+    [data-fs-success], [data-fs-error] {
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 6px;
+        font-weight: 500;
+        font-size: 0.9em;
+        display: none; /* Hidden by default, shown by Formspree on success/error */
+        animation: fadeIn 0.3s ease-in-out;
+    }
+    
+    [data-fs-success] {
+        background-color: rgba(0, 217, 255, 0.15);
+        border: 1px solid var(--cyan);
+        color: var(--cyan);
+    }
+    
+    [data-fs-error] {
+        background-color: rgba(255, 71, 87, 0.15);
+        border: 1px solid #ff4757;
+        color: #ff4757;
+    }
+    
+    [data-fs-error="name"],
+    [data-fs-error="contact"],
+    [data-fs-error="scope"],
+    [data-fs-error="urgency"],
+    [data-fs-error="brief"] {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.8em;
+        color: #ff4757;
+    }
+    
+    @keyframes fadeIn {{
+        from {{ opacity: 0; }}
+        to {{ opacity: 1; }}
+    }}
+    
+    /* Submit button state */
+    [data-fs-submit-btn]:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+</style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#" class="nav-logo">Atom's Digital Consultancy</a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#secure-intake">Consultation</a></li>
+            <li><a href="#footer">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">Digital Architect</div>
+            <h1>Discreet Infrastructure<br><span>for High-Stakes Professionals</span></h1>
+            <p class="hero-lead">
+                Rapid deployment of secure digital environments. Virtual presence orchestration, encrypted communications architecture, high-performance web design, and professional visual polish—all configured for confidentiality and technical excellence.
+            </p>
+
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-value">48h</span>
+                    <span class="stat-label">Deploy Time</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">Encrypted</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">1:1</span>
+                    <span class="stat-label">White Glove</span>
+                </div>
+            </div>
+
+            <div class="cta-group">
+                <a href="#secure-intake" class="btn-primary">Initiate Consultation</a>
+                <a href="#services" class="btn-secondary">View Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="services">
+        <div class="section-header">
+            <div class="section-eyebrow">Four Pillars</div>
+            <h2 class="section-title">Service <span>Pillars</span></h2>
+            <p class="section-desc">Comprehensive digital architecture for modern professionals</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1: Virtual Presence -->
+            <div class="service-card">
+                <div class="service-icon">📹</div>
+                <h3 class="service-name">Virtual Presence</h3>
+                <p class="service-desc">High-end video call environments and intelligent routing for professional communications.</p>
+                <ul class="service-features">
+                    <li>Custom call routing</li>
+                    <li>Professional backgrounds</li>
+                    <li>Network optimization</li>
+                    <li>Multi-platform setup</li>
+                </ul>
+            </div>
+
+            <!-- Service 2: Email Architecture -->
+            <div class="service-card">
+                <div class="service-icon">🔐</div>
+                <h3 class="service-name">Email Architecture</h3>
+                <p class="service-desc">Secure, streamlined mail systems with encryption and self-sovereign control.</p>
+                <ul class="service-features">
+                    <li>End-to-end encryption</li>
+                    <li>Self-hosted infrastructure</li>
+                    <li>DKIM/SPF/DMARC setup</li>
+                    <li>Privacy-first design</li>
+                </ul>
+            </div>
+
+            <!-- Service 3: Web Design -->
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3 class="service-name">Web Design</h3>
+                <p class="service-desc">High-performance, sleek interfaces built for conversion and user experience.</p>
+                <ul class="service-features">
+                    <li>Responsive design</li>
+                    <li>Performance optimized</li>
+                    <li>Modern aesthetics</li>
+                    <li>Conversion focused</li>
+                </ul>
+            </div>
+
+            <!-- Service 4: Visual Polish -->
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3 class="service-name">Visual Polish</h3>
+                <p class="service-desc">Professional photo editing, retouching, and visual enhancement for brands.</p>
+                <ul class="service-features">
+                    <li>Photo retouching</li>
+                    <li>Color grading</li>
+                    <li>Brand asset creation</li>
+                    <li>Batch processing</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURE INTAKE FORM SECTION -->
+    <section class="secure-intake-section">
+        <div class="form-header">
+            <div class="section-eyebrow">Next Step</div>
+            <h2 class="section-title">Secure <span>Intake</span></h2>
+            <p class="section-desc">Encrypted consultation request. All information transmitted securely.</p>
+        </div>
+
+        
+<div data-fs-success style="color: var(--cyan); margin-top: 10px; font-weight: 500;"></div>
+<div data-fs-error style="color: red; margin-top: 10px; font-weight: 500;"></div>
+
+<form id="secure-intake" action="https://formspree.io/f/xqewqezd" method="POST">
+    <div class="form-inner">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name" class="form-label">Name / Alias</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="Your identity" required data-fs-field>
+                <span data-fs-error="name" style="color: red; font-size: 0.8em;"></span>
+            </div>
+            <div class="form-group">
+                <label for="contact" class="form-label">Secure Contact Method</label>
+                <select id="contact" name="contact" class="form-select" required data-fs-field>
+                    <option value="">Select method...</option>
+                    <option value="signal">Signal</option>
+                    <option value="telegram">Telegram</option>
+                    <option value="encrypted-email">Encrypted Email</option>
+                </select>
+                <span data-fs-error="contact" style="color: red; font-size: 0.8em;"></span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="scope" class="form-label">Project Scope</label>
+                <select id="scope" name="scope" class="form-select" required data-fs-field>
+                    <option value="">Select scope...</option>
+                    <option value="video">Video Setup</option>
+                    <option value="email">Email Architecture</option>
+                    <option value="web">Web Design</option>
+                    <option value="photo">Photo Editing</option>
+                </select>
+                <span data-fs-error="scope" style="color: red; font-size: 0.8em;"></span>
+            </div>
+            <div class="form-group">
+                <label for="urgency" class="form-label">Urgency Level</label>
+                <select id="urgency" name="urgency" class="form-select" required data-fs-field>
+                    <option value="">Select urgency...</option>
+                    <option value="standard">Standard</option>
+                    <option value="priority">Priority</option>
+                    <option value="emergency">Emergency</option>
+                </select>
+                <span data-fs-error="urgency" style="color: red; font-size: 0.8em;"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="brief" class="form-label">Brief Briefing</label>
+            <textarea id="brief" name="brief" class="form-textarea" placeholder="Describe your needs, timeline, and any specific requirements..." required data-fs-field></textarea>
+            <span data-fs-error="brief" style="color: red; font-size: 0.8em;"></span>
+        </div>
+
+        <button type="submit" class="form-submit" data-fs-submit-btn>Submit Intake</button>
+    </div>
+</form>
+
+<!-- Formspree SDK -->
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#secure-intake', formId: 'xqewqezd' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <div class="footer-mono">Secure. Encrypted. Private.</div>
+        <h3>Atom's Digital Consultancy</h3>
+        <p>Discreet digital infrastructure for high-stakes professionals. Every project, every detail, handled with confidentiality and technical precision.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        const form = document.getElementById('secure-intake');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                contact: document.getElementById('contact').value,
+                scope: document.getElementById('scope').value,
+                urgency: document.getElementById('urgency').value,
+                brief: document.getElementById('brief').value
+            };
+
+            // Log form data (in production, send to your backend)
+            console.log('Secure Intake Submission:', formData);
+            
+            // Show success feedback
+            const submitBtn = form.querySelector('.form-submit');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Submission Received ✓';
+            submitBtn.style.borderColor = 'var(--purple)';
+            submitBtn.style.color = 'var(--purple)';
+
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.style.borderColor = 'var(--cyan)';
+                submitBtn.style.color = 'var(--cyan)';
+                form.reset();
+            }, 3000);
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Select the "Consultation" link
+    const consultLink = document.querySelector('a[href="#secure-intake"]');
+    
+    // Select the "View Services" button
+    const servicesLink = document.querySelector('a[href="#services"]');
+    
+    // Select the contact form
+    const contactForm = document.getElementById('secure-intake');
+    
+    // Select the services section
+    const servicesSection = document.getElementById('services');
+
+    // Add click event for "Consultation" link
+    if (consultLink) {
+      consultLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        contactForm.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    // Add click event for "View Services" button
+    if (servicesLink) {
+      servicesLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        servicesSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  });
+</script>
+</body>
+</html>
